@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Peminatan | UMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4.0">
+</head>
+<body>
+
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="bg-geometry-lines"></div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="logo-mark">UMY</div>
+      <div class="header-text">
+        <span class="header-tag">Web Design Development</span>
+        <span class="header-divider">·</span>
+        <span class="header-tag">Informatika</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="form-card-master-frame bling-shimmer">
+        
+        <div class="corner-accent top-left"></div>
+        <div class="corner-accent top-right"></div>
+        <div class="corner-accent bottom-left"></div>
+        <div class="corner-accent bottom-right"></div>
+
+        <div class="card-top-cutout">
+          <div class="cutout-inner">UMY</div>
+        </div>
+
+        <div class="form-card-inner-glass">
+          <div class="glass-specular-reflection"></div>
+
+          <div class="form-header">
+            <div class="header-left-info">
+              <p class="form-eyebrow">Formulir Resmi</p>
+              <h1 class="form-title">Pendaftaran <em>Peminatan</em></h1>
+              <p class="form-subtitle">Isi data diri kamu dengan lengkap dan benar untuk menyelesaikan pendaftaran peminatan.</p>
+            </div>
+            <div class="gold-seal-badge seal-glow">
+              <div class="seal-inner"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <form action="" id="registrationForm">
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="nama" class="field-label">
+                  <span class="label-icon">👤</span> Nama Lengkap
+                </label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap kamu" class="field-input" required>
+              </div>
+
+              <div class="field-group">
+                <label for="nim" class="field-label">
+                  <span class="label-icon">🎓</span> NIM
+                </label>
+                <input type="text" id="nim" name="nim" placeholder="Contoh: 20200140141" class="field-input" required>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="field-label"><span class="label-icon">💡</span> Peminatan pada Bidang</p>
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input type="radio" name="peminatan" id="programming" value="Programming">
+                  <div class="radio-card-body">
+                    <span class="radio-icon">⌨️</span>
+                    <span class="radio-label">Programming</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="peminatan" id="desain" value="Desain">
+                  <div class="radio-card-body">
+                    <span class="radio-icon">🎨</span>
+                    <span class="radio-label">Desain</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="peminatan" id="jaringan" value="Jaringan">
+                  <div class="radio-card-body">
+                    <span class="radio-icon">🌐</span>
+                    <span class="radio-label">Jaringan</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="peminatan" id="data" value="Data">
+                  <div class="radio-card-body">
+                    <span class="radio-icon">📊</span>
+                    <span class="radio-label">Data</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="angkatan" class="field-label">
+                  <span class="label-icon">📅</span> Pilih Angkatan
+                </label>
+                <div class="select-wrapper">
+                  <select id="angkatan" name="angkatan" class="field-input field-select">
+                    <option value="" disabled selected>-- Pilih Tahun --</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                  </select>
+                  <span class="select-arrow">≫</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="tanggal" class="field-label">
+                  <span class="label-icon">🗓️</span> Tanggal Pendaftaran
+                </label>
+                <div class="date-wrapper">
+                  <input type="date" id="tanggal" name="tanggal" class="field-input field-date" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="alamat" class="field-label">
+                <span class="label-icon">📍</span> Alamat Lengkap
+              </label>
+              <textarea id="alamat" name="alamat" placeholder="Tulis alamat lengkap kamu di sini..." class="field-input field-textarea" rows="3" required></textarea>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="kirimData()">
+              <div class="btn-shine-overlay"></div>
+              <span class="btn-text">Kirim Pendaftaran</span>
+              <span class="btn-arrow">≫</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Universitas Muhammadiyah Yogyakarta · Informatika · Web Design Development</p>
+    </footer>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-icon">🏆</span>
+        <h2 class="modal-title">Data Berhasil Dikirim!</h2>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <button class="modal-close-btn" onclick="closeModal()">Tutup Halaman</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

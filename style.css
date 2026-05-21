@@ -1,0 +1,425 @@
+/* ==========================================================================
+   1. SYSTEM DESIGN VARIABLES (Luxury Bling-Bling Asia Tier Assignment)
+   ========================================================================== */
+:root {
+  --font-main: 'DM Sans', sans-serif;
+  --font-title: 'Playfair Display', serif;
+
+  /* Color Palette Base */
+  --html-bg: #ecdcc9;
+  --glass-surface: rgba(255, 254, 252, 0.88);
+  --input-sink: rgba(235, 227, 212, 0.6);
+  --text-primary: #1c160e;
+  --text-secondary: #594b38;
+
+  /* Premium Diamond & Metallic Gold Radiants */
+  --gold-deep: #7a5314;
+  --gold-base: #bd903c;
+  --gold-bright: #fcd986;
+  --gold-shiny: #fff5d6;
+  
+  /* Gradasi Bingkai & Tombol Super Bling */
+  --gold-frame-gradient: linear-gradient(135deg, #a8792a, #f7e3b2, #855d1a, #fff2cc, #bd903c, #fcd986);
+  --gold-button-liquid: linear-gradient(90deg, #875c11 0%, #dca83d 25%, #fff2cc 50%, #dca83d 75%, #875c11 100%);
+  --text-gold-gradient: linear-gradient(135deg, #855d1a 0%, #d19e30 50%, #fce186 100%);
+
+  /* Shadow Engineering 3D */
+  --shadow-3d-luxury: 0 40px 90px rgba(41, 31, 18, 0.28), inset 0 1px 3px rgba(255,255,255,0.9);
+  --shadow-deep-inset: inset 0 4px 8px rgba(41, 31, 18, 0.14), 0 1px 0 rgba(255,255,255,0.6);
+  --glow-crystal: 0 0 20px rgba(252, 217, 134, 0.5);
+  
+  --speed-pro: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. FOUNDATION & AMBIENT BACKGROUND LIGHTING
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: radial-gradient(circle at 50% 0%, #fffefa 0%, var(--html-bg) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cosmic Ambient Lights */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb1 {
+  width: 650px; height: 650px;
+  background: radial-gradient(circle, #ecd2b8 0%, rgba(236,210,184,0) 70%);
+  top: -120px; right: -130px;
+  animation: cosmicDrift 22s ease-in-out infinite alternate;
+}
+.orb2 {
+  width: 550px; height: 550px;
+  background: radial-gradient(circle, #dfc6eb 0%, rgba(223,198,235,0) 70%);
+  bottom: -60px; left: -90px;
+  animation: cosmicDrift 26s ease-in-out infinite alternate-reverse;
+}
+.orb3 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, #c4e9cb 0%, rgba(196,233,203,0) 70%);
+  top: 35%; left: 42%;
+  opacity: 0.45;
+}
+.bg-geometry-lines {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(122, 83, 20, 0.09) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes cosmicDrift {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(40px, 50px) rotate(10deg); }
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* Header */
+.site-header { display: flex; align-items: center; gap: 14px; padding-bottom: 24px; }
+.logo-mark {
+  font-family: var(--font-title); font-size: 19px; font-weight: 900; color: #fff9f0;
+  background: #1c150e; padding: 8px 18px; border-radius: 12px; letter-spacing: 1.5px;
+  box-shadow: 0 8px 20px rgba(28,21,14,0.35); border: 1px solid #453726;
+}
+.header-text { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.header-divider { color: var(--gold-base); margin: 0 2px; }
+
+/* ==========================================================================
+   3. THE MASTER SHIMMER FRAME & CRYSTAL GLASS SYSTEM (Bling-Bling Effect)
+   ========================================================================== */
+.form-card-master-frame {
+  position: relative;
+  background: var(--gold-frame-gradient);
+  background-size: 300% 300%;
+  padding: 6px; /* Frame tebal metalik */
+  border-radius: 38px;
+  box-shadow: var(--shadow-3d-luxury);
+  overflow: visible;
+  margin-top: 15px;
+}
+
+/* Animasi Berkilau Mengalir pada Bingkai Emas Luar */
+.bling-shimmer {
+  animation: goldBlingFlow 8s linear infinite;
+}
+@keyframes goldBlingFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ribbon Badge Trapesium Atas */
+.card-top-cutout {
+  position: absolute;
+  top: 6px; left: 50%; transform: translateX(-50%);
+  background: var(--gold-frame-gradient);
+  background-size: 300% 300%;
+  animation: goldBlingFlow 8s linear infinite;
+  padding: 2.5px 2.5px 0; border-radius: 0 0 24px 24px;
+  width: 200px; height: 42px; z-index: 5;
+  box-shadow: 0 6px 15px rgba(122, 83, 20, 0.25);
+}
+.cutout-inner {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #fefdfb 0%, #ebdcc9 100%);
+  width: 100%; height: 100%; border-radius: 0 0 21px 21px;
+  font-family: var(--font-title); font-size: 15px; font-weight: 900;
+  letter-spacing: 3px; color: var(--gold-deep);
+}
+
+/* Ornamen Sudut Dalam Siku Emas */
+.corner-accent {
+  position: absolute; width: 18px; height: 18px;
+  border: 2.5px solid var(--gold-bright); z-index: 4; pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(252, 217, 134, 0.6));
+}
+.top-left { top: 16px; left: 16px; border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+.top-right { top: 16px; right: 16px; border-left: none; border-bottom: none; border-top-right-radius: 12px; }
+.bottom-left { bottom: 16px; left: 16px; border-right: none; border-top: none; border-bottom-left-radius: 12px; }
+.bottom-right { bottom: 16px; right: 16px; border-left: none; border-top: none; border-bottom-right-radius: 12px; }
+
+/* Lapisan Kaca Utama */
+.form-card-inner-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,253,248,0.85) 100%);
+  backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+  border-radius: 32px; width: 100%; height: 100%; position: relative; overflow: hidden;
+}
+
+/* Pantulan Cahaya Lampu Spekular Kaca (Gloss Surface Effect) */
+.glass-specular-reflection {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 25%, transparent 25.1%);
+}
+
+/* Header Form */
+.form-header { padding: 68px 56px 24px; display: flex; justify-content: space-between; align-items: flex-start; }
+.form-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+.form-title { font-family: var(--font-title); font-size: clamp(34px, 5vw, 44px); font-weight: 900; line-height: 1.15; color: var(--text-primary); margin-bottom: 10px; }
+.form-title em {
+  font-style: italic; font-weight: 700;
+  background: var(--text-gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.form-subtitle { font-size: 14px; color: var(--text-secondary); max-width: 480px; line-height: 1.5; }
+
+/* Medali Stempel Emas Bercahaya */
+.gold-seal-badge { padding: 2.5px; background: var(--gold-frame-gradient); border-radius: 50%; flex-shrink: 0; }
+.seal-glow { animation: goldGlowPulse 3s ease-in-out infinite alternate; }
+.seal-inner {
+  width: 58px; height: 58px; background: radial-gradient(circle, #fff7e3 0%, #cc9c43 100%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed rgba(122, 83, 20, 0.4);
+}
+.seal-inner::after { content: '★'; font-size: 15px; color: var(--gold-deep); filter: drop-shadow(0 0 3px var(--gold-bright)); }
+
+@keyframes goldGlowPulse {
+  0% { box-shadow: 0 4px 12px rgba(122, 83, 20, 0.15); }
+  100% { box-shadow: 0 8px 24px rgba(252, 217, 134, 0.6), 0 0 12px rgba(252, 217, 134, 0.3); }
+}
+
+.divider {
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(122, 83, 20, 0.25) 20%, rgba(122, 83, 20, 0.25) 80%, transparent); margin: 0 56px;
+}
+
+/* ==========================================================================
+   4. DEEP INSET INPUT FIELDS (Ultra Bling-Bling & Gold Radiant Glow)
+   ========================================================================== */
+form { 
+  padding: 24px 56px 56px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 24px; 
+}
+.field-group { display: flex; flex-direction: column; gap: 8px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.field-label { font-size: 13.5px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
+.label-icon { font-size: 14px; }
+
+/* Input Tenggelam dengan Border Emas Gradasi Berkilau */
+.field-input {
+  width: 100%; 
+  font-family: var(--font-main); 
+  font-size: 14px; 
+  font-weight: 500; 
+  color: var(--text-primary);
+  
+  /* Latar belakang kaca semi-transparan mewah */
+  background: linear-gradient(135deg, rgba(245, 238, 224, 0.6) 0%, rgba(255, 253, 247, 0.8) 100%);
+  
+  /* Border menggunakan gradasi emas tipis agar langsung terlihat bling-bling */
+  border: 1.5px solid transparent;
+  border-image: linear-gradient(135deg, #bd903c, #fff5d6, #855d1a) 1;
+  border-radius: 12px; /* Catatan: border-image terkadang mengabaikan radius, kita amankan dengan box-shadow */
+  
+  padding: 13px 18px; 
+  outline: none; 
+  
+  /* Kombinasi bayangan dalam 3D dan pendaran emas lembut di luar */
+  box-shadow: inset 0 3px 6px rgba(41, 31, 18, 0.08), 0 2px 4px rgba(189, 144, 60, 0.1); 
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.field-input::placeholder { color: #8a7c67; font-weight: 400; }
+
+/* Efek Ketika Kolom di-Klik / Fokus (Super Aurora Gold Glow!) */
+.field-input:focus {
+  background: #ffffff;
+  
+  /* Mengubah arah gradasi border emas saat aktif */
+  border-image: linear-gradient(135deg, #fff5d6, #bd903c, #fff5d6) 1;
+  
+  /* Efek Bling-Bling Neon Emas di sekeliling kolom */
+  box-shadow: 0 0 15px rgba(252, 217, 134, 0.8), 
+              0 0 5px rgba(189, 144, 60, 0.4),
+              inset 0 1px 2px rgba(0,0,0,0.05);
+              
+  transform: translateY(-2px); /* Kotak sedikit mengangkat naik secara interaktif */
+}
+
+.field-textarea { resize: vertical; min-height: 90px; }
+
+.select-wrapper, .date-wrapper { position: relative; }
+.field-select { cursor: pointer; padding-right: 44px; -webkit-appearance: none; appearance: none; }
+.select-arrow {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%) rotate(90deg);
+  pointer-events: none; color: var(--gold-deep); font-size: 11px; font-weight: 900;
+}
+
+
+/* ==========================================================================
+   5. HOVER-LIFT RADIO SELECTION CARDS (Crystal Shimmer Dynamic)
+   ========================================================================== */
+.radio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Frame dasar kartu peminatan dibuat ikut berputar cahayanya */
+.radio-card {
+  position: relative; 
+  cursor: pointer; 
+  padding: 1.5px; 
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(189, 144, 60, 0.3), rgba(255, 245, 214, 0.4));
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  box-shadow: 0 4px 8px rgba(41, 31, 18, 0.04);
+}
+
+.radio-card-body {
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 10px; 
+  padding: 22px 8px;
+  background: linear-gradient(180deg, rgba(255, 254, 252, 0.95) 0%, rgba(255, 250, 237, 0.85) 100%); 
+  border-radius: 13px; 
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.radio-icon { font-size: 26px; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.radio-label { font-size: 13px; font-weight: 700; color: var(--text-secondary); text-align: center; }
+
+/* Efek Hover: Kartu Peminatan Bersinar */
+.radio-card:hover { 
+  transform: translateY(-4px); 
+  background: linear-gradient(135deg, #fcd986, #855d1a, #fff5d6);
+  box-shadow: 0 12px 24px rgba(122, 83, 20, 0.2), 0 0 10px rgba(252, 217, 134, 0.4); 
+}
+.radio-card:hover .radio-card-body { background: #ffffff; }
+.radio-card:hover .radio-icon { transform: scale(1.22) rotate(4deg); }
+
+/* Saat Kartu Peminatan Dipilih / Checked (Bling-Bling Maksimal Kristal Emas) */
+.radio-card:has(input:checked) {
+  background: linear-gradient(135deg, #a8792a, #f7e3b2, #855d1a, #fff2cc);
+  background-size: 200% 200%;
+  animation: goldBlingFlow 4s linear infinite; /* Ikut mengalirkan animasi emas dari frame luar */
+  box-shadow: 0 0 25px rgba(252, 217, 134, 0.7), 0 14px 28px rgba(122, 83, 20, 0.25);
+}
+
+.radio-card:has(input:checked) .radio-card-body {
+  background: linear-gradient(180deg, #ffffff 0%, #fff7db 100%);
+}
+
+.radio-card:has(input:checked) .radio-label { 
+  color: var(--gold-deep); 
+  text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* Indikator titik kecil di pojok kanan atas kartu ikut menyala neon */
+.radio-card-body::after {
+  content: ''; position: absolute; top: 10px; right: 10px; width: 6px; height: 6px;
+  border-radius: 50%; background: rgba(189, 144, 60, 0.3); transition: all 0.3s;
+}
+.radio-card:has(input:checked) .radio-card-body::after {
+  background: #bd903c; 
+  box-shadow: 0 0 8px #fcd986, 0 0 3px #fff;
+}
+
+/* ==========================================================================
+   6. LIQUID LIQUID GOLD SUBMIT BUTTON (Ultra Metallic Glow)
+   ========================================================================== */
+.submit-btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 18px 32px;
+  font-family: var(--font-main); font-size: 15.5px; font-weight: 700; color: #ffffff;
+  background: var(--gold-button-liquid); background-size: 200% auto; border: none; border-radius: var(--radius-field);
+  cursor: pointer; position: relative; overflow: hidden;
+  box-shadow: 0 14px 40px rgba(122, 83, 20, 0.38), inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: var(--speed-pro); margin-top: 10px; letter-spacing: 0.5px;
+}
+
+/* Lapisan Efek Refleksi Kilatan Bergerak Lambat */
+.btn-shine-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-100%); transition: transform 0.6s ease-in-out;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px); background-position: right center;
+  box-shadow: 0 18px 48px rgba(122, 83, 20, 0.48), 0 0 15px rgba(252, 217, 134, 0.3);
+}
+.submit-btn:hover .btn-shine-overlay { transform: translateX(100%); }
+.submit-btn:active { transform: translateY(0); }
+.btn-arrow { font-size: 14px; transition: transform 0.25s ease; }
+.submit-btn:hover .btn-arrow { transform: translateX(5px); }
+
+/* Footer */
+.site-footer { text-align: center; padding-top: 40px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+/* ==========================================================================
+   7. POP-UP MODAL
+   ========================================================================== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(28, 21, 14, 0.55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  z-index: 100; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+
+.modal-card {
+  background: #ffffff; padding: 4px; background-image: var(--gold-frame-gradient);
+  border-radius: 32px; box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  max-width: 480px; width: 100%; transform: scale(0.9); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative;
+}
+.modal-card::before { content: ''; position: absolute; inset: 3px; background: #fffdf9; border-radius: 29px; z-index: 0; }
+.modal-overlay.show .modal-card { transform: scale(1); }
+
+.modal-header, .modal-body, .modal-close-btn { position: relative; z-index: 2; }
+.modal-header { display: flex; align-items: center; gap: 12px; margin: 36px 36px 20px; }
+.modal-icon { font-size: 32px; }
+.modal-title { font-family: var(--font-title); font-size: 22px; font-weight: 900; color: var(--text-primary); }
+
+.modal-body {
+  background: var(--gold-shiny); border: 1px solid rgba(189, 144, 60, 0.25);
+  border-radius: var(--radius-field); padding: 22px; margin: 0 36px 28px;
+  display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+.modal-row { display: flex; gap: 14px; font-size: 14px; border-bottom: 1px dashed rgba(189, 144, 60, 0.25); padding-bottom: 8px; }
+.modal-row:last-child { border-bottom: none; padding-bottom: 0; }
+.modal-key { font-weight: 700; color: var(--text-secondary); min-width: 100px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.modal-val { color: var(--text-primary); font-weight: 600; }
+
+.modal-close-btn {
+  width: calc(100% - 72px); margin: 0 36px 36px; padding: 15px; font-family: var(--font-main); font-size: 14px; font-weight: 700;
+  color: #fff8eb; background: #1c150e; border: none; border-radius: var(--radius-field); cursor: pointer; transition: var(--speed-main);
+}
+.modal-close-btn:hover { background: var(--gold-deep); box-shadow: var(--glow-crystal); }
+
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES (Mobile Engine)
+   ========================================================================== */
+@media (max-width: 680px) {
+  .form-header { padding: 64px 24px 20px; }
+  form { padding: 16px 24px 40px; gap: 20px; }
+  .radio-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .field-row { grid-template-columns: 1fr; gap: 20px; }
+  .gold-seal-badge { display: none; }
+  .corner-accent { display: none; }
+  .modal-card { margin: 12px; }
+  .modal-header, .modal-body { margin-left: 20px; margin-right: 20px; }
+  .modal-close-btn { width: calc(100% - 40px); margin-left: 20px; margin-right: 20px; }
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.7; cursor: pointer; filter: invert(0.2) sepia(0.8) saturate(3) hue-rotate(20deg);
+}
